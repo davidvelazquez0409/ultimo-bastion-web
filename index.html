@@ -31,7 +31,7 @@ p{margin:0;max-width:34ch}
   const fail = (e) => { console.error(e); bar.remove(); msg.textContent = 'No se pudo abrir el juego. Detalle: ' + (e && e.message || e); };
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) fail('a este navegador le falta ' + missing.join(', '));
-  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1580724,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1674168,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
     onProgress(now, total) {
       if (!total) return;
       bar.value = now / total;
