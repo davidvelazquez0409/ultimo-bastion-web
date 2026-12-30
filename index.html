@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Último Bastión</title>
+<meta name="claude:search" content="Juego de supervivencia contra hordas, de fantasía épica, tipo survivor. Se mueve al paladín arrastrando un dedo y ataca solo. Partidas de 12 minutos con jefe final y mejoras al subir de nivel. Prototipo vertical para celular, con gráficos de formas simples.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Último Bastión">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;background:#12141f;color:#fff;font:17px/1.5 system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#canvas{display:block;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#12141f}
+h1{margin:0;color:#f5c96b;font-size:40px;line-height:1.05}
+progress{width:min(280px,80%);height:14px;accent-color:#f5c96b}
+p{margin:0;max-width:34ch}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="load"><h1>Último Bastión</h1><progress id="bar" max="1" value="0"></progress><p id="msg">Cargando…</p></div>
+<script src="index.js"></script>
+<script>
+{
+  const msg = document.getElementById('msg'), bar = document.getElementById('bar');
+  const fail = (e) => { console.error(e); bar.remove(); msg.textContent = 'No se pudo abrir el juego. Detalle: ' + (e && e.message || e); };
+  const missing = Engine.getMissingFeatures({ threads: false });
+  if (missing.length) fail('a este navegador le falta ' + missing.join(', '));
+  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1580724,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+    onProgress(now, total) {
+      if (!total) return;
+      bar.value = now / total;
+      msg.textContent = now < total ? `Cargando… ${(now / 1e6).toFixed(0)} de ${(total / 1e6).toFixed(0)} MB` : 'Preparando la partida…';
+    },
+  }).then(() => document.getElementById('load').remove(), fail);
+}
+</script>
+</body>
+</html>
+
