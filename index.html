@@ -33,7 +33,7 @@ window.dedo = { on: false, x0: 0, y0: 0, x: 0, y: 0 };
   const on = (type, fn) => addEventListener(type, (e) => {
     seen[type] = (seen[type] || 0) + 1;
     fn(e);
-    if (info) info.textContent = 'v0.27.0  dedo ' + id + '\n' + JSON.stringify(seen).replace(/["{}]/g, '') + '\n' + Math.round(dedo.x - dedo.x0) + ', ' + Math.round(dedo.y - dedo.y0);
+    if (info) info.textContent = 'v0.27.1  dedo ' + id + '\n' + JSON.stringify(seen).replace(/["{}]/g, '') + '\n' + Math.round(dedo.x - dedo.x0) + ', ' + Math.round(dedo.y - dedo.y0);
   }, { capture: true, passive: false });
   if ('ontouchstart' in window) {
     on('touchstart', (e) => { if (e.touches.length === e.changedTouches.length) id = null; touch(down)(e); });
@@ -42,7 +42,7 @@ window.dedo = { on: false, x0: 0, y0: 0, x: 0, y: 0 };
   }
   on('pointerdown', () => {}); on('pointercancel', () => {});
   // Con #control al final del enlace se ve qué le llega al juego.
-  if (location.hash === '#control') addEventListener('DOMContentLoaded', () => { info = document.body.appendChild(document.createElement('div')); info.id = 'info'; info.textContent = 'v0.27.0  tocá la pantalla'; });
+  if (location.hash === '#control') addEventListener('DOMContentLoaded', () => { info = document.body.appendChild(document.createElement('div')); info.id = 'info'; info.textContent = 'v0.27.1  tocá la pantalla'; });
 }
 </script>
 </head>
@@ -50,16 +50,16 @@ window.dedo = { on: false, x0: 0, y0: 0, x: 0, y: 0 };
 <canvas id="canvas"></canvas>
 <div id="load"><h1>Último Bastión</h1><progress id="bar" max="1" value="0"></progress><p id="msg">Cargando…</p></div>
 <script>
-{ const get = window.fetch; window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(pck|wasm)$/.test(u) ? u + '?v=0.27.0' : u, o); }
+{ const get = window.fetch; window.fetch = (u, o) => get(typeof u === 'string' && /^index\.(pck|wasm)$/.test(u) ? u + '?v=0.27.1' : u, o); }
 </script>
-<script src="index.js?v=0.27.0"></script>
+<script src="index.js?v=0.27.1"></script>
 <script>
 {
   const msg = document.getElementById('msg'), bar = document.getElementById('bar');
   const fail = (e) => { console.error(e); bar.remove(); msg.textContent = 'No se pudo abrir el juego. Detalle: ' + (e && e.message || e); };
   const missing = Engine.getMissingFeatures({ threads: false });
   if (missing.length) fail('a este navegador le falta ' + missing.join(', '));
-  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13101888,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
+  else new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13102128,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({
     onProgress(now, total) {
       if (!total) return;
       bar.value = now / total;
